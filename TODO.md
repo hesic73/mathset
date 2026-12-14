@@ -80,7 +80,7 @@ Status legend: [x] done, [~] partial, [ ] not started. Keep this file current.
       the LaTeX run), unsupported commands listed below.
 
 ### Integration
-- [ ] Wire into open-typora (coordinator does this; see docs/integration.md)
+- [ ] Wire into markwell (coordinator does this; see docs/integration.md)
 - [x] Automatic equation numbering: `TypesetOptions::equationNumber` (0 = off,
       so existing callers are unchanged) and `Formula::equationsUsed`.
       Unstarred equation/multline take one number; align/gather/eqnarray take
@@ -126,7 +126,7 @@ Status legend: [x] done, [~] partial, [ ] not started. Keep this file current.
       (em). 0 uses the widest row plus `\multlinegap` (10pt) on each side.
       First row flush left, last flush right, middle rows centred. See
       docs/integration.md. `gather` still has no line-width spreading.
-- [ ] Line breaking of long inline formulas (only if open-typora needs it)
+- [ ] Line breaking of long inline formulas (only if markwell needs it)
 
 ### Testing / tooling
 - [ ] Per-feature golden thresholds; image-distance visual diff (resvg-js available)

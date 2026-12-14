@@ -3,7 +3,7 @@
 Formerly ot-math.
 
 A LaTeX math typesetter in C++23, written to replace MicroTeX in
-[open-typora](../open-typora). Goal: MathJax-level command coverage with
+[markwell](../markwell). Goal: MathJax-level command coverage with
 TeX-quality output, driven by an OpenType MATH font (Latin Modern Math by
 default). Math only — no text-mode document typesetting beyond `\text{...}`.
 
@@ -11,7 +11,7 @@ default). Math only — no text-mode document typesetting beyond `\text{...}`.
 LaTeX ──tokenizer──▶ tokens ──macro expander──▶ tokens ──parser──▶ math AST
       ──layout (TeXbook App. G + OpenType MATH)──▶ boxes ──flatten──▶ display list
                                                                       │
-                                       open-typora draws it with Qt ◀─┤
+                                       markwell draws it with Qt ◀─┤
                                          the SVG writer (tests/CLI) ◀─┘
 ```
 
@@ -104,7 +104,7 @@ mathset::Formula f = mathset::typeset(*fonts, "\\int_0^1 x^2\\,dx", opt);
 // f.tags: \tag boxes to place at the right margin; f.diagnostics: errors.
 ```
 
-Integration notes for open-typora (Qt drawing, caching, threads):
+Integration notes for markwell (Qt drawing, caching, threads):
 [docs/integration.md](docs/integration.md).
 
 ## Repository layout

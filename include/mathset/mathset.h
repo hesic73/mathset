@@ -36,7 +36,7 @@ struct TypesetOptions {
     int equationNumber = 0;
     /// Line width available to \begin{multline} and multlined, in em.
     /// 0 (the default) means the caller does not know it: the line is as wide
-    /// as the widest row plus 2\times\multlinegap (10pt = 1em). open-typora
+    /// as the widest row plus 2\times\multlinegap (10pt = 1em). markwell
     /// should pass the measure of the display (the editor's content width).
     double displayWidth = 0;
 };

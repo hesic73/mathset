@@ -1,9 +1,9 @@
-# Integrating mathset into open-typora
+# Integrating mathset into markwell
 
-This is the proposed shape of the integration. open-typora is not modified by
-this repo; the open-typora side is done separately.
+This is the proposed shape of the integration. markwell is not modified by
+this repo; the markwell side is done separately.
 
-## What open-typora has today
+## What markwell has today
 
 `src/render/MathRenderer.h`:
 
@@ -35,7 +35,7 @@ std::shared_ptr<const mathset::Formula> f = engine->typeset(latex.toStdString(),
 // draw: renderer.drawFormula(*painter, *f, origin, pixelSize * scale, color);
 ```
 
-| open-typora | mathset |
+| markwell | mathset |
 |---|---|
 | `available()` | `Engine::create(...) != nullptr` |
 | `isComplete()` | `mathset::isComplete(latex)` (brace/env/`\left` balance, trailing `^`/`_`) |
@@ -79,7 +79,7 @@ A `Formula` is laid out in em and contains no pixel or colour decisions:
 `Engine::typeset()` returns `std::shared_ptr<const Formula>`: immutable,
 cheap to copy, safe to keep after the cache evicts it. The engine keeps an LRU
 of 2048 entries (configurable, `Config::cacheEntries`), keyed by source,
-display/inline, colours and limits. open-typora's own `QCache` can sit on top
+display/inline, colours and limits. markwell's own `QCache` can sit on top
 or be dropped.
 
 Requests that depend on document state are cached only when the caller gives
@@ -153,13 +153,13 @@ formula. Tags do not contribute to `list.width`.
   editor, where antialiased unhinted outlines look like the rest of a
   grayscale-AA UI), and filling paths is slower than blitting cached glyph
   bitmaps. The whole 925-formula corpus draws twice (12 and 37.5 px/em) in
-  about 0.3 s, which is fast enough; open-typora can additionally cache the
+  about 0.3 s, which is fast enough; markwell can additionally cache the
   rendered formula as a `QPixmap` per zoom level if profiling says so.
 
 ## Fonts to ship
 
 Ship the contents of `fonts/` (≈ 1.9 MB) with the application, e.g. under
-`share/open-typora/fonts/`, and pass the math font path in
+`share/markwell/fonts/`, and pass the math font path in
 `FontConfig::mathFont`. Text fonts are found next to it automatically.
 
 | file | needed for |
@@ -177,7 +177,7 @@ LPPL is compatible with shipping alongside MIT code; the fonts stay under
 their own license.
 
 Without the text fonts, `\text` falls back to the Latin glyphs of the math
-font; without the math font, `Engine::create` fails and open-typora should
+font; without the math font, `Engine::create` fails and markwell should
 keep showing the source text (today's `available() == false` path).
 
 ## CJK and other scripts at runtime (Ubuntu)
