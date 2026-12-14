@@ -2,7 +2,7 @@
 
 Formerly ot-math.
 
-A LaTeX math typesetter in C++20, written to replace MicroTeX in
+A LaTeX math typesetter in C++23, written to replace MicroTeX in
 [open-typora](../open-typora). Goal: MathJax-level command coverage with
 TeX-quality output, driven by an OpenType MATH font (Latin Modern Math by
 default). Math only — no text-mode document typesetting beyond `\text{...}`.
@@ -42,7 +42,7 @@ table, shaping), FreeType (outlines, SVG writer only) and fontconfig
 
 ## Build
 
-Ubuntu, CMake ≥ 3.24, Ninja, GCC ≥ 13 (C++20):
+Ubuntu, CMake ≥ 3.24, Ninja, GCC ≥ 13 (C++23):
 
 ```sh
 sudo apt install libharfbuzz-dev libfreetype-dev libfontconfig-dev texlive-fonts-extra  # or texlive-full
